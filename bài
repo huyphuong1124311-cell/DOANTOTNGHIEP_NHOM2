@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siêu Thị Online</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f5f5;
+            color: #222;
+        }
+
+        header {
+            background: #168b45;
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        header input {
+            padding: 12px;
+            width: 280px;
+            border: none;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .user-badge {
+            background: rgba(255, 255, 255, 0.16);
+            padding: 8px 12px;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        button {
+            background: #ff9800;
+            color: white;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #e68900;
+        }
+
+        button.secondary {
+            background: #0f5e30;
+        }
+
+        button.secondary:hover {
+            background: #0b4925;
+        }
+
+        nav {
+            background: #126c38;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 20px;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .banner {
+            background: #d9f5df;
+            text-align: center;
+            padding: 25px 15px;
+        }
+
+        .banner h2 {
+            margin-bottom: 10px;
+        }
+
+        .heading {
+            text-align: center;
+            margin: 30px 15px 15px;
+        }
+
+        .filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 0 20px 15px;
+        }
+
+        .filter-btn.active {
+            background: #168b45;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .product {
+            background: white;
+            padding: 15px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s;
+        }
+
+        .product:hover {
+            transform: translateY(-5px);
+        }
+
+        .product img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 5px;
+            background: #eee;
+        }
+
+        .product h3 {
+            margin: 12px 0 6px;
+        }
+
+        .category {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .price {
+            color: #d92b2b;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .cart {
+            display: none;
+            background: white;
+            margin: 25px;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .cart h2 {
+            margin-bottom: 15px;
+        }
+
+        body.cart-view .banner,
+        body.cart-view #products,
+        body.cart-view #categoryFilters,
+        body.cart-view #productList,
+        body.cart-view #customerBox,
+        body.cart-view #adminPanel {
+            display: none !important;
+        }
+
+        body.cart-view .cart {
+            display: block;
+            min-height: 55vh;
+        }
+
+        .cart-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .cart-item {
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 10px;
+        }
+
+        .cart-item h3 {
+            margin-bottom: 8px;
+        }
+
+        .cart-item p {
+            margin: 6px 0;
+        }
+
+        .cart-item button {
+            margin: 5px 4px 5px 0;
+        }
+
+        .cart-item span {
+            display: inline-block;
+            min-width: 28px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .cart h3 {
+            margin: 15px 0;
+        }
+
+        /* Modal Đăng ký / Đăng nhập */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            z-index: 1000;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal {
+            background: white;
+            width: 100%;
+            max-width: 420px;
+            border-radius: 10px;
+            padding: 24px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 12px;
+            right: 14px;
+            background: transparent;
+            color: #555;
+            font-size: 22px;
+            padding: 4px 8px;
+        }
+
+        .modal-close:hover {
+            background: #f0f0f0;
+            color: #111;
+        }
+
+        .auth-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .auth-tab {
+            flex: 1;
+            background: #e9ecef;
+            color: #333;
+        }
+
+        .auth-tab.active {
+            background: #168b45;
+            color: white;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #168b45;
+        }
+
+        .auth-message {
+            margin-bottom: 12px;
+            font-size: 13px;
+            min-height: 18px;
+        }
+
+        .auth-message.error {
+            color: #d92b2b;
+        }
+
+        .auth-message.success {
+            color: #168b45;
+        }
+
+        .modal-submit {
+            width: 100%;
+            padding: 12px;
+        }
+
+        footer {
+            background: #168b45;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 30px;
+        }
+
+        footer p {
+            margin: 8px 0;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+            }
+
+            header input {
+                width: 100%;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 6px 10px;
+            }
+
+            .cart {
+                margin: 12px;
+                padding: 15px;
+            }
+
+            .products {
+                padding: 12px;
+                gap: 12px;
+            }
+        }
+
+        .customer-box, .admin-panel {
+            background: white; margin: 25px; padding: 22px; border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,.1);
+        }
+        .customer-box h2, .admin-panel h2 { margin-bottom: 14px; }
+        .address-form { display: grid; grid-template-columns: 1fr auto; gap: 10px; margin-top: 14px; }
+        .address-form input, .admin-search {
+            width: 100%; padding: 11px; border: 1px solid #ccc; border-radius: 6px;
+        }
+        .admin-panel { display: none; }
+        .admin-panel.open { display: block; }
+        .admin-section { margin-top: 22px; overflow-x: auto; }
+        .admin-section h3 { margin-bottom: 10px; color: #168b45; }
+        .admin-table { width: 100%; border-collapse: collapse; min-width: 600px; }
+        .admin-table th, .admin-table td { padding: 10px; border: 1px solid #ddd; text-align: left; }
+        .admin-table th { background: #e9f6ed; }
+        .admin-actions { display:flex; gap:8px; flex-wrap:wrap; margin:10px 0; }
+        .small-note { color:#666; font-size:13px; margin-top:8px; }
+        @media (max-width:600px) {
+            .customer-box, .admin-panel { margin:12px; padding:15px; }
+            .address-form { grid-template-columns: 1fr; }
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🛒 HAPA MART</h1>
+        <input type="text" id="search" placeholder="Tìm kiếm sản phẩm..." oninput="renderProducts()">
+        <div class="header-actions" id="authHeader"></div>
+        <button onclick="showCart()">
+            Giỏ hàng (<span id="count">0</span>)
+        </button>
+        <button class="secondary" id="adminToggle" onclick="toggleAdminPanel()">Quản lý</button>
+    </header>
+
+    <nav>
+        <a href="#">Trang chủ</a>
+        <a href="#products" onclick="showProducts()">Sản phẩm</a>
+        <a href="#contact">Liên hệ</a>
+    </nav>
+
+    <section class="banner">
+        <img src="ảnh/logo.jpg" alt="HANA MART">
+        <h2>Chào mừng đến với HAPA MART</h2>
+        <p>Mua sắm tiện lợi - Giá cả hợp lý</p>
+
+    </section>
+
+    <h2 class="heading" id="products">DANH SÁCH SẢN PHẨM</h2>
+
+    <div class="filters" id="categoryFilters">
+        <button class="filter-btn active" onclick="selectCategory('all', this)">Tất cả</button>
+        <button class="filter-btn" onclick="selectCategory('Rau củ', this)">Rau củ</button>
+        <button class="filter-btn" onclick="selectCategory('Thực phẩm tươi', this)">Thực phẩm tươi</button>
+        <button class="filter-btn" onclick="selectCategory('Đồ uống', this)">Đồ uống</button>
+        <button class="filter-btn" onclick="selectCategory('Đồ khô', this)">Đồ khô</button>
+    </div>
+
+    <div class="products" id="productList"></div>
+
+    <section class="customer-box" id="customerBox">
+        <h2>Thông tin khách hàng</h2>
+        <div id="customerInfo">Vui lòng đăng nhập để xem thông tin khách hàng.</div>
+        <div class="address-form">
+            <input type="text" id="customerAddress" placeholder="Nhập địa chỉ nhận hàng (số nhà, đường, phường/xã, quận/huyện...)">
+            <button type="button" onclick="saveCustomerAddress()">Lưu địa chỉ</button>
+        </div>
+        <p class="small-note">Địa chỉ được lưu theo tài khoản và tự điền khi đặt hàng.</p>
+    </section>
+
+    <section class="cart" id="cartPage">
+        <div class="cart-heading">
+            <h2>🛒 Giỏ hàng của bạn</h2>
+            <button type="button" class="secondary" onclick="showProducts()">← Tiếp tục mua sắm</button>
+        </div>
+        <div id="cartItems"></div>
+        <h3>Tổng tiền: <span id="total">0đ</span></h3>
+        <button onclick="checkout()">Đặt hàng</button>
+    </section>
+
+    <section class="admin-panel" id="adminPanel">
+        <h2>📊 Bảng quản lý siêu thị</h2>
+        <p class="small-note">Theo dõi tài khoản khách hàng, giỏ hàng hiện tại và các đơn hàng đã đặt trên trình duyệt này.</p>
+        <div class="admin-actions">
+            <button onclick="renderAdminPanel()">Làm mới dữ liệu</button>
+            <input class="admin-search" id="adminSearch" oninput="renderAdminPanel()" placeholder="Tìm khách hàng theo tên, email, số điện thoại..." style="max-width:360px">
+        </div>
+        <div class="admin-section">
+            <h3>Danh sách khách hàng</h3>
+            <div id="adminCustomers"></div>
+        </div>
+        <div class="admin-section">
+            <h3>Giỏ hàng của khách hàng</h3>
+            <div id="adminCarts"></div>
+        </div>
+        <div class="admin-section">
+            <h3>Đơn hàng đã đặt</h3>
+            <div id="adminOrders"></div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <h3>HAPA MART</h3>
+        <p>Hotline: 0123456789</p>
+    </footer>
+
+    <!-- Modal Đăng ký & Đăng nhập -->
+    <div class="modal-backdrop" id="authModal" onclick="handleBackdropClick(event)">
+        <div class="modal">
+            <button class="modal-close" onclick="closeAuthModal()" aria-label="Đóng">&times;</button>
+
+            <div class="auth-tabs">
+                <button type="button" class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Đăng nhập</button>
+                <button type="button" class="auth-tab" id="tabRegister" onclick="switchAuthTab('register')">Đăng ký</button>
+            </div>
+
+            <!-- Form Đăng nhập -->
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="loginEmail">Email hoặc Tên đăng nhập</label>
+                    <input type="text" id="loginEmail" required placeholder="vd: nguyenvana@gmail.com">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Mật khẩu</label>
+                    <input type="password" id="loginPassword" required placeholder="Nhập mật khẩu">
+                </div>
+                <div class="auth-message" id="loginMessage"></div>
+                <button type="submit" class="modal-submit">Đăng nhập</button>
+            </form>
+
+            <!-- Form Đăng ký -->
+            <form id="registerForm" style="display: none;" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label for="regName">Họ và tên</label>
+                    <input type="text" id="regName" required placeholder="Nguyễn Văn A">
+                </div>
+                <div class="form-group">
+                    <label for="regPhone">Số điện thoại</label>
+                    <input type="tel" id="regPhone" required placeholder="0912345678">
+                </div>
+                <div class="form-group">
+                    <label for="regAddress">Địa chỉ nhận hàng</label>
+                    <input type="text" id="regAddress" required placeholder="Số nhà, đường, phường/xã, quận/huyện">
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">Email</label>
+                    <input type="email" id="regEmail" required placeholder="nguyenvana@gmail.com">
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Mật khẩu (tối thiểu 6 ký tự)</label>
+                    <input type="password" id="regPassword" required minlength="6" placeholder="Tạo mật khẩu">
+                </div>
+                <div class="form-group">
+                    <label for="regConfirmPassword">Nhập lại mật khẩu</label>
+                    <input type="password" id="regConfirmPassword" required minlength="6" placeholder="Nhập lại mật khẩu">
+                </div>
+                <div class="auth-message" id="registerMessage"></div>
+                <button type="submit" class="modal-submit">Tạo tài khoản</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const USERS_KEY = "sieu_thi_online_users_v1";
+        const CURRENT_USER_KEY = "sieu_thi_online_current_user_v1";
+        const CART_PREFIX = "sieu_thi_online_cart_v1_";
+        const ORDERS_KEY = "sieu_thi_online_orders_v1";
+
+        const products = [
+            { id: 1, name: "Rau cải xanh", category: "Rau củ", price: 15000, image: "images/rau-cai.jpg" },
+            { id: 2, name: "Thịt lợn", category: "Thực phẩm tươi", price: 120000, image: "images/thit-lon.jpg" },
+            { id: 3, name: "Sữa tươi", category: "Đồ uống", price: 30000, image: "images/sua-tuoi.jpg" },
+            { id: 4, name: "Bánh quy", category: "Đồ khô", price: 25000, image: "images/banh-quy.jpg" },
+            { id: 5, name: "Nước ngọt", category: "Đồ uống", price: 12000, image: "images/nuoc-ngot.jpg" },
+            { id: 6, name: "Trứng gà", category: "Thực phẩm tươi", price: 3500, image: "images/trung-ga.jpg" },
+            { id: 7, name: "Cà rốt", category: "Rau củ", price: 18000, image: "images/ca-rot.jpg" },
+            { id: 8, name: "Khoai tây", category: "Rau củ", price: 22000, image: "images/khoai-tay.jpg" },
+            { id: 9, name: "Cà chua", category: "Rau củ", price: 20000, image: "images/ca-chua.jpg" },
+            { id: 10, name: "Bắp cải", category: "Rau củ", price: 16000, image: "images/bap-cai.jpg" },
+            { id: 11, name: "Rau muống", category: "Rau củ", price: 12000, image: "images/rau-muong.jpg" },
+            { id: 12, name: "Dưa chuột", category: "Rau củ", price: 15000, image: "images/dua-chuot.jpg" },
+            { id: 13, name: "Thịt bò", category: "Thực phẩm tươi", price: 250000, image: "images/thit-bo.jpg" },
+            { id: 14, name: "Thịt gà", category: "Thực phẩm tươi", price: 95000, image: "images/thit-ga.jpg" },
+            { id: 15, name: "Cá basa", category: "Thực phẩm tươi", price: 65000, image: "images/ca-basa.jpg" },
+            { id: 16, name: "Tôm tươi", category: "Thực phẩm tươi", price: 180000, image: "images/tom-tuoi.jpg" },
+            { id: 17, name: "Cá hồi", category: "Thực phẩm tươi", price: 320000, image: "images/ca-hoi.jpg" },
+            { id: 18, name: "Xúc xích", category: "Thực phẩm tươi", price: 45000, image: "images/xuc-xich.jpg" },
+            { id: 19, name: "Sữa chua", category: "Đồ uống", price: 8000, image: "images/sua-chua.jpg" },
+            { id: 20, name: "Nước suối", category: "Đồ uống", price: 6000, image: "images/nuoc-suoi.jpg" },
+            { id: 21, name: "Nước cam", category: "Đồ uống", price: 18000, image: "images/nuoc-cam.jpg" },
+            { id: 22, name: "Trà xanh", category: "Đồ uống", price: 10000, image: "images/tra-xanh.jpg" },
+            { id: 23, name: "Cà phê lon", category: "Đồ uống", price: 15000, image: "images/ca-phe-lon.jpg" },
+            { id: 24, name: "Nước tăng lực", category: "Đồ uống", price: 12000, image: "images/nuoc-tang-luc.jpg" },
+            { id: 25, name: "Mì tôm", category: "Đồ khô", price: 4500, image: "images/mi-tom.jpg" },
+            { id: 26, name: "Gạo ST25", category: "Đồ khô", price: 18000, image: "images/gao-st25.jpg" },
+            { id: 27, name: "Đường trắng", category: "Đồ khô", price: 22000, image: "images/duong-trang.jpg" },
+            { id: 28, name: "Muối i-ốt", category: "Đồ khô", price: 8000, image: "images/muoi-iot.jpg" },
+            { id: 29, name: "Dầu ăn", category: "Đồ khô", price: 48000, image: "images/dau-an.jpg" },
+            { id: 30, name: "Nước mắm", category: "Đồ khô", price: 35000, image: "images/nuoc-mam.jpg" },
+            { id: 31, name: "Bột mì", category: "Đồ khô", price: 20000, image: "images/bot-mi.jpg" },
+            { id: 32, name: "Bánh mì", category: "Đồ khô", price: 12000, image: "images/banh-mi.jpg" },
+            { id: 33, name: "Kẹo dẻo", category: "Đồ khô", price: 18000, image: "images/keo-deo.jpg" },
+            { id: 34, name: "Hạt điều", category: "Đồ khô", price: 75000, image: "images/hat-dieu.jpg" },
+            { id: 35, name: "Ngũ cốc", category: "Đồ khô", price: 52000, image: "images/ngu-coc.jpg" },
+            { id: 36, name: "Bánh snack", category: "Đồ khô", price: 10000, image: "images/banh-snack.jpg" }
+        ];
+
+        let selectedCategory = "all";
+        let currentUser = getCurrentUser();
+        let cart = loadCartForCurrentUser();
+
+        function normalizeText(str) {
+            return str
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/đ/g, "d")
+                .trim();
+        }
+
+        function formatVND(amount) {
+            return amount.toLocaleString("vi-VN") + "đ";
+        }
+
+        function getUsers() {
+            try {
+                const raw = localStorage.getItem(USERS_KEY);
+                return raw ? JSON.parse(raw) : [];
+            } catch {
+                return [];
+            }
+        }
+
+        function saveUsers(users) {
+            try {
+                localStorage.setItem(USERS_KEY, JSON.stringify(users));
+            } catch {}
+        }
+
+        function getCurrentUser() {
+            try {
+                const raw = localStorage.getItem(CURRENT_USER_KEY);
+                return raw ? JSON.parse(raw) : null;
+            } catch {
+                return null;
+            }
+        }
+
+        function setCurrentUser(user) {
+            try {
+                if (user) {
+                    localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(user));
+                } else {
+                    localStorage.removeItem(CURRENT_USER_KEY);
+                }
+            } catch {}
+            currentUser = user;
+        }
+
+        function getCartStorageKey() {
+            return CART_PREFIX + (currentUser ? currentUser.email : "guest");
+        }
+
+        function loadCartForCurrentUser() {
+            try {
+                const raw = localStorage.getItem(getCartStorageKey());
+                return raw ? JSON.parse(raw) : [];
+            } catch {
+                return [];
+            }
+        }
+
+        function saveCart() {
+            try {
+                localStorage.setItem(getCartStorageKey(), JSON.stringify(cart));
+            } catch {}
+        }
+
+        function renderAuthHeader() {
+            const container = document.getElementById("authHeader");
+            if (currentUser) {
+                container.innerHTML = `
+                    <span class="user-badge">Xin chào, <strong>${currentUser.name}</strong></span>
+                    <button type="button" class="secondary" onclick="logout()">Đăng xuất</button>
+                `;
+            } else {
+                container.innerHTML = `
+                    <button type="button" class="secondary" onclick="openAuthModal('login')">Đăng nhập</button>
+                    <button type="button" onclick="openAuthModal('register')">Đăng ký</button>
+                `;
+            }
+        }
+
+        function openAuthModal(tab = "login") {
+            switchAuthTab(tab);
+            clearAuthMessages();
+            document.getElementById("authModal").classList.add("open");
+        }
+
+        function closeAuthModal() {
+            document.getElementById("authModal").classList.remove("open");
+        }
+
+        function handleBackdropClick(e) {
+            if (e.target.id === "authModal") {
+                closeAuthModal();
+            }
+        }
+
+        function switchAuthTab(tab) {
+            const isLogin = tab === "login";
+            document.getElementById("tabLogin").classList.toggle("active", isLogin);
+            document.getElementById("tabRegister").classList.toggle("active", !isLogin);
+            document.getElementById("loginForm").style.display = isLogin ? "block" : "none";
+            document.getElementById("registerForm").style.display = isLogin ? "none" : "block";
+            clearAuthMessages();
+        }
+
+        function clearAuthMessages() {
+            ["loginMessage", "registerMessage"].forEach(id => {
+                const el = document.getElementById(id);
+                el.textContent = "";
+                el.className = "auth-message";
+            });
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            const msgEl = document.getElementById("registerMessage");
+            const name = document.getElementById("regName").value.trim();
+            const phone = document.getElementById("regPhone").value.trim();
+            const address = document.getElementById("regAddress").value.trim();
+            const email = document.getElementById("regEmail").value.trim().toLowerCase();
+            const password = document.getElementById("regPassword").value;
+            const confirmPassword = document.getElementById("regConfirmPassword").value;
+
+            if (password.length < 6) {
+                msgEl.textContent = "Mật khẩu phải có ít nhất 6 ký tự.";
+                msgEl.className = "auth-message error";
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                msgEl.textContent = "Mật khẩu nhập lại không khớp.";
+                msgEl.className = "auth-message error";
+                return;
+            }
+
+            const users = getUsers();
+            if (users.some(u => u.email === email)) {
+                msgEl.textContent = "Email này đã được đăng ký.";
+                msgEl.className = "auth-message error";
+                return;
+            }
+
+            const newUser = { name, phone, email, password, address };
+            users.push(newUser);
+            saveUsers(users);
+
+            setCurrentUser({ name: newUser.name, phone: newUser.phone, email: newUser.email, address: newUser.address });
+            cart = loadCartForCurrentUser();
+            renderAuthHeader();
+            renderCustomerInfo();
+            updateCart();
+            document.getElementById("registerForm").reset();
+            closeAuthModal();
+            alert("Đăng ký thành công! Chào mừng " + name + ".");
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const msgEl = document.getElementById("loginMessage");
+            const identifier = document.getElementById("loginEmail").value.trim().toLowerCase();
+            const password = document.getElementById("loginPassword").value;
+
+            const users = getUsers();
+            const matched = users.find(
+                u => (u.email === identifier || u.name.toLowerCase() === identifier) && u.password === password
+            );
+
+            if (!matched) {
+                msgEl.textContent = "Thông tin đăng nhập hoặc mật khẩu chưa đúng.";
+                msgEl.className = "auth-message error";
+                return;
+            }
+
+            setCurrentUser({ name: matched.name, phone: matched.phone, email: matched.email, address: matched.address || "" });
+            cart = loadCartForCurrentUser();
+            renderAuthHeader();
+            renderCustomerInfo();
+            updateCart();
+            document.getElementById("loginForm").reset();
+            closeAuthModal();
+        }
+
+        function logout() {
+            setCurrentUser(null);
+            cart = loadCartForCurrentUser();
+            renderAuthHeader();
+            updateCart();
+        }
+
+
+        function getOrders() {
+            try {
+                return JSON.parse(localStorage.getItem(ORDERS_KEY)) || [];
+            } catch { return []; }
+        }
+
+        function saveOrders(orders) {
+            localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
+        }
+
+        function renderCustomerInfo() {
+            const box = document.getElementById("customerInfo");
+            const addressInput = document.getElementById("customerAddress");
+            if (!currentUser) {
+                box.textContent = "Vui lòng đăng nhập để xem thông tin khách hàng.";
+                addressInput.value = "";
+                addressInput.disabled = true;
+                return;
+            }
+            addressInput.disabled = false;
+            addressInput.value = currentUser.address || "";
+            box.innerHTML = `
+                <p><strong>Họ và tên:</strong> ${escapeHTML(currentUser.name)}</p>
+                <p><strong>Số điện thoại:</strong> ${escapeHTML(currentUser.phone || "")} &nbsp; | &nbsp; <strong>Địa chỉ:</strong> ${escapeHTML(currentUser.address || "Chưa cập nhật")}</p>
+                <p><strong>Email:</strong> ${escapeHTML(currentUser.email)}</p>`;
+        }
+
+        function escapeHTML(value) {
+            return String(value ?? "").replace(/[&<>"']/g, ch => ({
+                "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+            }[ch]));
+        }
+
+        function saveCustomerAddress() {
+            if (!currentUser) {
+                alert("Vui lòng đăng nhập trước khi lưu địa chỉ.");
+                openAuthModal("login");
+                return;
+            }
+            const address = document.getElementById("customerAddress").value.trim();
+            if (!address) {
+                alert("Vui lòng nhập địa chỉ nhận hàng.");
+                return;
+            }
+            const users = getUsers();
+            const index = users.findIndex(u => u.email === currentUser.email);
+            if (index === -1) return;
+            users[index].address = address;
+            saveUsers(users);
+            setCurrentUser({ ...currentUser, address });
+            renderCustomerInfo();
+            alert("Đã lưu địa chỉ nhận hàng.");
+        }
+
+        function toggleAdminPanel() {
+            const panel = document.getElementById("adminPanel");
+            panel.classList.toggle("open");
+            if (panel.classList.contains("open")) {
+                renderAdminPanel();
+                panel.scrollIntoView({ behavior: "smooth" });
+            }
+        }
+
+        function makeTable(headers, rows) {
+            if (!rows.length) return "<p>Chưa có dữ liệu.</p>";
+            return `<table class="admin-table"><thead><tr>${headers.map(h => `<th>${h}</th>`).join("")}</tr></thead>
+                <tbody>${rows.map(row => `<tr>${row.map(cell => `<td>${cell}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+        }
+
+        function renderAdminPanel() {
+            const keyword = normalizeText(document.getElementById("adminSearch")?.value || "");
+            const users = getUsers().filter(u =>
+                !keyword || normalizeText([u.name, u.email, u.phone].join(" ")).includes(keyword)
+            );
+            const allUsers = getUsers();
+            document.getElementById("adminCustomers").innerHTML = makeTable(
+                ["Họ tên", "Số điện thoại", "Email", "Địa chỉ"],
+                users.map(u => [escapeHTML(u.name), escapeHTML(u.phone), escapeHTML(u.email), escapeHTML(u.address || "Chưa có")])
+            );
+
+            const cartRows = [];
+            allUsers.filter(u => !keyword || normalizeText([u.name,u.email,u.phone].join(" ")).includes(keyword))
+                .forEach(u => {
+                    let items = [];
+                    try { items = JSON.parse(localStorage.getItem(CART_PREFIX + u.email)) || []; } catch {}
+                    cartRows.push([escapeHTML(u.name), escapeHTML(u.email),
+                        items.length ? items.map(i => `${escapeHTML(i.name)} × ${i.quantity}`).join("<br>") : "Giỏ hàng trống",
+                        formatVND(items.reduce((s,i) => s + i.price*i.quantity, 0))]);
+                });
+            document.getElementById("adminCarts").innerHTML = makeTable(
+                ["Khách hàng", "Email", "Sản phẩm trong giỏ", "Tạm tính"], cartRows
+            );
+
+            const orders = getOrders().filter(o =>
+                !keyword || normalizeText([o.customerName,o.email,o.phone].join(" ")).includes(keyword)
+            );
+            document.getElementById("adminOrders").innerHTML = makeTable(
+                ["Mã đơn", "Khách hàng", "Số điện thoại", "Địa chỉ giao", "Sản phẩm", "Tổng tiền", "Ngày đặt"],
+                orders.map(o => [
+                    escapeHTML(o.id), escapeHTML(o.customerName), escapeHTML(o.phone),
+                    escapeHTML(o.address), o.items.map(i => `${escapeHTML(i.name)} × ${i.quantity}`).join("<br>"),
+                    formatVND(o.total), escapeHTML(o.date)
+                ])
+            );
+        }
+
+        function selectCategory(category, btnEl) {
+            selectedCategory = category;
+            document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
+            if (btnEl) btnEl.classList.add("active");
+            renderProducts();
+        }
+
+        function renderProducts() {
+            const list = document.getElementById("productList");
+            const keyword = normalizeText(document.getElementById("search").value);
+
+            const filtered = products.filter(p => {
+                const matchCategory = selectedCategory === "all" || p.category === selectedCategory;
+                const matchKeyword = !keyword || normalizeText(p.name).includes(keyword);
+                return matchCategory && matchKeyword;
+            });
+
+            list.innerHTML = "";
+
+            if (filtered.length === 0) {
+                list.innerHTML = "<p>Không tìm thấy sản phẩm phù hợp!</p>";
+                return;
+            }
+
+            filtered.forEach(p => {
+                list.innerHTML += `
+                    <div class="product">
+                        <img src="${p.image}" alt="${p.name}" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22150%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23e6f4ea%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23168b45%22 font-size=%2214%22>Chua co anh</text></svg>'">
+                        <h3>${p.name}</h3>
+                        <p class="category">${p.category}</p>
+                        <p class="price">${formatVND(p.price)}</p>
+                        <button onclick="addCart(${p.id})">Thêm vào giỏ</button>
+                    </div>
+                `;
+            });
+        }
+
+        function addCart(id) {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+
+            const item = cart.find(p => p.id === id);
+            if (item) {
+                item.quantity++;
+            } else {
+                cart.push({ id: product.id, name: product.name, price: product.price, quantity: 1 });
+            }
+
+            saveCart();
+            updateCart();
+        }
+
+        function updateCart() {
+            const cartItems = document.getElementById("cartItems");
+            let total = 0;
+            let count = 0;
+
+            cartItems.innerHTML = "";
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = "<p>Giỏ hàng đang trống!</p>";
+            }
+
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                count += item.quantity;
+
+                cartItems.innerHTML += `
+                    <div class="cart-item">
+                        <h3>${item.name}</h3>
+                        <p>Giá: ${formatVND(item.price)}</p>
+                        <button onclick="changeQty(${item.id}, -1)">-</button>
+                        <span>${item.quantity}</span>
+                        <button onclick="changeQty(${item.id}, 1)">+</button>
+                        <p>Thành tiền: ${formatVND(itemTotal)}</p>
+                        <button onclick="removeCart(${item.id})">Xóa sản phẩm</button>
+                    </div>
+                `;
+            });
+
+            document.getElementById("total").innerText = formatVND(total);
+            document.getElementById("count").innerText = count;
+        }
+
+        function changeQty(id, amount) {
+            const item = cart.find(p => p.id === id);
+            if (!item) return;
+
+            item.quantity += amount;
+            if (item.quantity <= 0) {
+                removeCart(id);
+            } else {
+                saveCart();
+                updateCart();
+            }
+        }
+
+        function removeCart(id) {
+            cart = cart.filter(p => p.id !== id);
+            saveCart();
+            updateCart();
+        }
+
+        function showCart() {
+            document.body.classList.add("cart-view");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            updateCart();
+        }
+
+        function showProducts() {
+            document.body.classList.remove("cart-view");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert("Giỏ hàng đang trống!");
+                return;
+            }
+
+            if (!currentUser) {
+                alert("Vui lòng đăng nhập trước khi đặt hàng.");
+                openAuthModal("login");
+                return;
+            }
+
+            const address = document.getElementById("customerAddress").value.trim() || currentUser.address || "";
+            if (!address) {
+                alert("Vui lòng nhập và lưu địa chỉ nhận hàng trước khi đặt hàng.");
+                document.getElementById("customerAddress").focus();
+                return;
+            }
+
+            // Đồng bộ địa chỉ mới nhất vào hồ sơ khách hàng
+            const users = getUsers();
+            const userIndex = users.findIndex(u => u.email === currentUser.email);
+            if (userIndex >= 0) {
+                users[userIndex].address = address;
+                saveUsers(users);
+            }
+            setCurrentUser({ ...currentUser, address });
+
+            const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+            const orders = getOrders();
+            const order = {
+                id: "DH" + Date.now(),
+                customerName: currentUser.name,
+                phone: currentUser.phone,
+                email: currentUser.email,
+                address,
+                items: cart.map(item => ({ ...item })),
+                total,
+                date: new Date().toLocaleString("vi-VN"),
+                status: "Đã tiếp nhận"
+            };
+            orders.unshift(order);
+            saveOrders(orders);
+
+            alert(
+                "Đặt hàng thành công!\n" +
+                "Mã đơn: " + order.id +
+                "\nKhách hàng: " + currentUser.name +
+                "\nSố điện thoại: " + currentUser.phone +
+                "\nĐịa chỉ: " + address +
+                "\nTổng thanh toán: " + formatVND(total)
+            );
+
+            cart = [];
+            saveCart();
+            updateCart();
+            renderCustomerInfo();
+            if (document.getElementById("adminPanel").classList.contains("open")) renderAdminPanel();
+        }
+
+        renderAuthHeader();
+        renderCustomerInfo();
+        renderProducts();
+        updateCart();
+    </script>
+</body>
+</html>
+
